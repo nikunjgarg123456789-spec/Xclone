@@ -1,123 +1,181 @@
 # XClone
 
-A text-based clone of X (Twitter) with the light theme, username/password auth,
-onboarding, a pre-seeded feed, and an AI mention system
-(`@grok`, `@gemini`, `@groq`, `@openrouter`).
+A text-based clone of X (Twitter) built with a light theme, username/password authentication, onboarding, a pre-seeded feed, social interactions, and AI-powered chat.
 
-**Stack:** React + Vite · Node.js + Express · MongoDB + Mongoose · Gemini / Groq / OpenRouter
+**Live Website:** https://xclone-frontend-u9mp.onrender.com
 
-## Stages implemented
+**Tech Stack:** React + Vite · Node.js + Express · MongoDB Atlas + Mongoose · Groq / Gemini / OpenRouter
 
-| Stage | What | Where |
-| ----- | ---- | ----- |
-| 1 | Frontend: 3-column light theme, auth, onboarding, feed, thread view, profile, explore, notifications, bookmarks, Grok page | `src/` |
-| 2 | REST API + basic auth (`x-user-id` header, no JWT). Routes only map URLs to controllers. | `backend/routes`, `backend/controllers` |
-| 3 | MongoDB schemas (User, Post, Notification, AIMessageMeta) + `npm run seed` | `backend/models`, `backend/seed.js`, `backend/seedData` |
-| 4 | LLM tagging, `@grok` auto-router, thread context, retry/fallback, token optimization | `backend/services` |
+## Stages Implemented
+
+| Stage | Features                                                                                                                                 | Location                                                |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| 1     | Frontend: 3-column light theme, authentication, onboarding, feed, thread view, profile, explore, notifications, bookmarks, and Grok page | `src/`                                                  |
+| 2     | REST API, authentication, user management, posts, and interactions                                                                       | `backend/routes`, `backend/controllers`                 |
+| 3     | MongoDB schemas, seeded users and posts, replies, and AI account data                                                                    | `backend/models`, `backend/seed.js`, `backend/seedData` |
+| 4     | AI integration, Grok chat, provider routing, thread context, and fallback handling                                                       | `backend/services`                                      |
+
+## Live Deployment
+
+The application is deployed using Render, with MongoDB Atlas as the cloud database.
+
+| Component | Platform           |
+| --------- | ------------------ |
+| Frontend  | Render Static Site |
+| Backend   | Render Web Service |
+| Database  | MongoDB Atlas      |
+
+**Frontend URL:** https://xclone-frontend-u9mp.onrender.com
+
+The frontend communicates with the deployed backend through the `VITE_API_URL` environment variable.
+
+## Features
+
+- Username/password signup and login.
+- User onboarding and profile management.
+- Three-column X-style light-theme interface.
+- Pre-seeded feed with sample accounts and posts.
+- Create, edit, and delete posts.
+- Like, repost, bookmark, and reply functionality.
+- Thread view and user profiles.
+- Explore, search, trends, and notifications.
+- AI-powered chat and provider integration.
+- Persistent user sessions and MongoDB-backed data.
 
 ## Setup
 
 ### 1. Requirements
-- Node.js 20+
-- MongoDB running locally (or an Atlas URI)
 
-### 2. Backend
+- Node.js 20+
+- MongoDB running locally or a MongoDB Atlas connection.
+- API keys for the AI providers you want to use.
+
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/nikunjgarg123456789-spec/Xclone.git
+cd Xclone
+```
+
+### 3. Backend Setup
 
 ```bash
 cd backend
 npm install
-cp .env.example .env     # then fill in your values
-npm run seed             # populate users, posts, replies, AI accounts
-npm run dev              # http://localhost:5000
 ```
 
-`.env` is ignored by Git. Never commit real API keys.
-
-The seed script creates 10 accounts, 24 posts with #hashtags and @mentions,
-5 reposts, 13 replies (including nested threads and two AI answers with model
-labels), likes, bookmarks and view counts. All seeded accounts use the
-`DEMO_PASSWORD` from your `.env`:
-
-| Handle | What it is |
-| ------ | ---------- |
-| `@techtalk`, `@devnotes` | Tech news and developer tips |
-| `@campuspulse`, `@codingclub`, `@sportsdesk` | Campus news, events and sports |
-| `@globalbrief` | World and business news |
-| `@grok`, `@gemini`, `@groq`, `@openrouter` | AI accounts that answer when tagged |
-
-The seed script can be re-run safely: it skips anything that already exists
-and never changes data created by real users.
-
-## Backend structure
-
-```
-backend/
-  routes/        URL -> controller mapping only
-  controllers/   request handling (auth, user, post read/write/interaction,
-                 notification, search, trend, ai)
-  services/      AI providers, routing and thread context
-  utils/         validation, password hashing, post serialisation
-  models/        Mongoose schemas
-  seedData/      accounts, posts and replies used by npm run seed
-```
-
-### 3. Frontend
+Create a `.env` file using `.env.example` as a reference and configure the required environment variables.
 
 ```bash
-npm install
-npm run dev              # http://localhost:5173
+npm run seed
+npm run dev
 ```
 
-## Using the AI
+The backend runs locally at:
 
-- `@gemini`, `@groq`, `@openrouter` in a post or reply call that provider and
-  post the answer as a threaded reply, labelled with the provider and model.
-- `@grok` inspects the thread (coding, reasoning, creative, factual) and picks
-  the best provider automatically.
-- Set `AI_MOCK_MODE=true` to try the flow without API keys.
-  `AI_MOCK_FAIL_PROVIDER=groq` simulates a failing provider to show fallback.
+`http://localhost:5000`
 
-## API summary
+### 4. Frontend Setup
 
-| Method | Route |
-| ------ | ----- |
-| POST | `/api/auth/signup`, `/api/auth/login` |
-| GET | `/api/auth/me` |
-| PUT | `/api/users/onboarding`, `/api/users/profile` |
-| GET | `/api/users/:handle` |
-| POST | `/api/users/:id/follow` |
-| GET | `/api/posts/feed?tab=foryou\|following`, `/api/posts/:id`, `/api/posts/bookmarks` |
-| POST | `/api/posts`, `/api/posts/:id/reply`, `/like`, `/repost`, `/bookmark`, `/view` |
-| PUT / DELETE | `/api/posts/:id` |
-| GET | `/api/search?q=`, `/api/trends`, `/api/notifications` |
-| POST | `/api/ai/chat` |
+Open another terminal:
 
-## Architecture notes
+```bash
+cd Xclone
+npm install
+npm run dev
+```
 
-**@grok auto-routing.** The latest message decides the task type (the whole thread
-is a tie-breaker). Each type has a provider order, for example coding -> Groq,
-Gemini, OpenRouter and reasoning -> Gemini, OpenRouter, Groq.
+The frontend runs locally at:
 
-**Context preservation.** On every AI tag the backend loads the parent chain and
-earlier replies of the thread from MongoDB, so switching models mid-thread keeps
-the full conversation. AI replies are sent as `assistant` messages.
+`http://localhost:5173`
 
-**Token optimization.** Messages are trimmed, merged, windowed to the last
-`AI_HISTORY_WINDOW` entries, and replies are capped by `AI_MAX_OUTPUT_TOKENS`
-with a short-answer system prompt.
+## Environment Variables
 
-**Failure handling.** Each provider call has a timeout and retries 429 / 5xx /
-timeouts with exponential backoff (honouring `Retry-After`). If it still fails,
-the next provider is tried. A total time budget bounds the whole chain.
-Model, tokens and latency are stored in `AIMessageMeta`.
+Configure the required environment variables in your local backend `.env` file and in the Render backend environment settings.
+
+Typical variables include:
+
+- `MONGO_URI`
+- `GROQ_API_KEY`
+- `GEMINI_API_KEY` (if used)
+- `OPENROUTER_API_KEY` (if used)
+- `FRONTEND_URL`
+- `PORT`
+
+For the frontend deployment, configure:
+
+- `VITE_API_URL` — deployed backend base URL.
+
+**Security:** Never commit `.env` files or expose real API keys, database credentials, or passwords.
+
+## AI Integration
+
+XClone includes an AI chat feature and supports multiple AI providers.
+
+- `@gemini`, `@groq`, and `@openrouter` can be used to invoke their respective providers where configured.
+- `@grok` provides an AI chat experience.
+
+AI provider availability depends on valid API credentials, provider availability, and backend configuration.
+
+## Backend Structure
+
+```text
+backend/
+  routes/        API route definitions
+  controllers/   Request handling and application logic
+  services/      AI providers and routing logic
+  utils/         Validation, password hashing, serialization
+  models/        Mongoose schemas
+  seedData/      Sample accounts, posts and replies
+  seed.js        Database seeding script
+  server.js      Express server entry point
+  config/        Database connection
+```
+
+## API Summary
+
+| Method       | Route                     | Purpose              |
+| ------------ | ------------------------- | -------------------- |
+| POST         | `/api/auth/signup`        | Register a user      |
+| POST         | `/api/auth/login`         | Login                |
+| GET          | `/api/auth/me`            | Get current user     |
+| PUT          | `/api/users/onboarding`   | Complete onboarding  |
+| PUT          | `/api/users/profile`      | Update profile       |
+| GET          | `/api/users/:handle`      | Get user profile     |
+| POST         | `/api/users/:id/follow`   | Follow/unfollow user |
+| GET          | `/api/posts/feed`         | Get feed             |
+| GET          | `/api/posts/:id`          | Get post/thread      |
+| POST         | `/api/posts`              | Create post          |
+| POST         | `/api/posts/:id/reply`    | Reply to post        |
+| POST         | `/api/posts/:id/like`     | Like/unlike          |
+| POST         | `/api/posts/:id/repost`   | Repost               |
+| POST         | `/api/posts/:id/bookmark` | Bookmark             |
+| PUT / DELETE | `/api/posts/:id`          | Update/delete post   |
+| GET          | `/api/search?q=`          | Search               |
+| GET          | `/api/trends`             | Get trending topics  |
+| GET          | `/api/notifications`      | Get notifications    |
+| POST         | `/api/ai/chat`            | AI chat              |
 
 ## Scripts
 
-| Command | Where | Purpose |
-| ------- | ----- | ------- |
-| `npm run dev` | root | Vite dev server |
-| `npm run build` | root | Production build |
-| `npm run lint` | root | ESLint (frontend + backend) |
-| `npm run dev` / `npm start` | backend | API server |
-| `npm run seed` | backend | Seed MongoDB |
+| Command         | Location | Purpose                           |
+| --------------- | -------- | --------------------------------- |
+| `npm run dev`   | Root     | Start frontend development server |
+| `npm run build` | Root     | Build frontend for production     |
+| `npm run lint`  | Root     | Run linting                       |
+| `npm run dev`   | Backend  | Start backend development server  |
+| `npm start`     | Backend  | Start backend server              |
+| `npm run seed`  | Backend  | Seed MongoDB database             |
 
+## Deployment
+
+The project is deployed on Render.
+
+- Frontend is hosted as a Render Static Site.
+- Backend is hosted as a Render Web Service.
+- MongoDB Atlas stores application data.
+- Environment variables configure the frontend/backend connection and AI providers.
+
+**Live Project:** https://xclone-frontend-u9mp.onrender.com
+
+**GitHub Repository:** https://github.com/nikunjgarg123456789-spec/Xclone

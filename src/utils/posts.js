@@ -6,8 +6,7 @@
 // - `targetId`  is the id of the ORIGINAL post. Likes, bookmarks, replies,
 //               views and reposts always belong to the original post.
 
-export const API_URL = "http://localhost:5000/api";
-
+export const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api`;
 export const AI_HANDLES = ["@grok", "@gemini", "@groq", "@openrouter"];
 
 export const idOf = (value) => String(value?._id || value || "");

@@ -1,0 +1,43 @@
+
+:root {
+  --x-background: #FFFFFF;
+  --x-ink: #0F1419;
+  --x-border: #EFF3F4;
+  --x-border-strong: #CFD9DE;
+  --x-accent: #1D9BF0;
+  --x-accent-hover: #1A8CD8;
+  --x-muted: #536471;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--x-background);
+  color: var(--x-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--x-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+

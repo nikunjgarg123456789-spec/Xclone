@@ -1,0 +1,439 @@
+/* =========================================================
+   POST POLISH
+   Post text, edit box, action buttons and AI replies.
+   Loaded after App.css, so these rules take priority.
+   ========================================================= */
+
+/* Post text now lives inside .post-text, so the old ".post-content > p"
+   rules no longer reach it. Same rules, new selector. */
+.post-text > p {
+  margin: 5px 0;
+
+  color: var(--x-ink);
+  font-size: 15px;
+  line-height: 1.55;
+
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.detail-main-post .post-text > p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   EDIT BOX
+   --------------------------------------------------------- */
+
+.edit-box {
+  margin: 8px 0 4px;
+  padding: 12px 14px;
+
+  border: 1px solid var(--x-border-strong);
+  border-radius: var(--x-radius-md);
+  background: var(--x-surface);
+
+  transition:
+    border-color var(--x-transition),
+    box-shadow var(--x-transition);
+}
+
+.edit-box:focus-within {
+  border-color: var(--x-accent);
+  box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.12);
+}
+
+.edit-box textarea {
+  display: block;
+
+  width: 100%;
+  min-height: 84px;
+  padding: 0;
+
+  resize: vertical;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: var(--x-ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.edit-box-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-top: 10px;
+  padding-top: 10px;
+
+  border-top: 1px solid var(--x-border);
+}
+
+.edit-counter {
+  color: var(--x-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.edit-counter.near-limit {
+  color: var(--x-red);
+  font-weight: 700;
+}
+
+.edit-box-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-cancel-button,
+.edit-save-button {
+  min-height: 34px;
+  padding: 7px 16px;
+
+  border-radius: var(--x-radius-pill);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    background var(--x-transition),
+    border-color var(--x-transition);
+}
+
+.edit-cancel-button {
+  border: 1px solid var(--x-border-strong);
+  background: var(--x-background);
+  color: var(--x-ink);
+}
+
+.edit-cancel-button:hover:not(:disabled) {
+  background: var(--x-hover-strong);
+}
+
+.edit-save-button {
+  border: 1px solid var(--x-accent);
+  background: var(--x-accent);
+  color: #ffffff;
+}
+
+.edit-save-button:hover:not(:disabled) {
+  border-color: var(--x-accent-hover);
+  background: var(--x-accent-hover);
+}
+
+/* ---------------------------------------------------------
+   ACTION BUTTONS
+   Same spacing on every post, with or without Edit / Delete.
+   --------------------------------------------------------- */
+
+.post-actions {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+/* Fixed-width columns: reply, repost, like, bookmark and share line up
+   under each other on every post. */
+.post-actions .action-btn {
+  flex: 0 0 auto;
+  min-width: 62px;
+}
+
+.post-actions .bookmark-btn,
+.post-actions .share-btn {
+  min-width: 46px;
+}
+
+.post-actions .btn-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Edit and delete sit next to the engagement buttons, views go right. */
+.post-actions .edit-action-btn {
+  min-width: 0;
+  margin-left: 6px;
+  padding-right: 11px;
+  padding-left: 9px;
+}
+
+.post-actions .edit-action-btn:hover {
+  background: var(--x-accent-light);
+  color: var(--x-accent);
+}
+
+.post-actions .delete-action-btn {
+  min-width: 36px;
+}
+
+.post-actions .delete-action-btn:hover {
+  background: #fff0f1;
+  color: var(--x-red);
+}
+
+.post-actions .post-view-count {
+  min-width: 0;
+  margin-left: auto;
+  padding-right: 4px;
+}
+
+.post-actions button:focus-visible {
+  outline: 2px solid var(--x-accent);
+  outline-offset: 1px;
+}
+
+.post-actions button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Reply box under the actions */
+.reply-box {
+  margin: 8px 0 2px;
+}
+
+/* ---------------------------------------------------------
+   AI REPLIES
+   --------------------------------------------------------- */
+
+.post.ai-reply-post {
+  background: linear-gradient(90deg, #f6f5ff 0%, var(--x-background) 70%);
+  box-shadow: inset 3px 0 0 var(--x-purple);
+}
+
+.post.ai-reply-post:hover {
+  background: linear-gradient(90deg, #f1efff 0%, #fcfcfc 70%);
+}
+
+.ai-reply-label {
+  border-color: #ddd8ff;
+  background: #f4f2ff;
+  color: var(--x-purple);
+}
+
+.ai-reply-label strong,
+.ai-reply-label span:first-child {
+  color: var(--x-purple);
+}
+
+/* ---------------------------------------------------------
+   THREAD
+   --------------------------------------------------------- */
+
+.thread-reply {
+  border-left: 2px solid var(--x-border-strong);
+}
+
+.thread-reply .post {
+  padding-top: 14px;
+  padding-bottom: 12px;
+}
+
+.post-detail .post-wrapper:last-child {
+  border-bottom: none;
+}
+
+.empty-replies {
+  padding: 36px 16px;
+
+  color: var(--x-secondary);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------
+   NOTIFICATIONS (rows are clickable now)
+   --------------------------------------------------------- */
+
+.notification-item {
+  cursor: pointer;
+}
+
+.notification-item:focus-visible {
+  outline: 2px solid var(--x-accent);
+  outline-offset: -2px;
+}
+
+.no-notifications {
+  padding: 48px 18px;
+
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------
+   EXPLORE POST PREVIEWS
+   --------------------------------------------------------- */
+
+.explore-post {
+  cursor: pointer;
+}
+
+.explore-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+
+  margin-top: 8px;
+
+  color: var(--x-secondary);
+  font-size: 13px;
+}
+
+.explore-post-meta span {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   PROFILE
+   --------------------------------------------------------- */
+
+.edit-profile-btn,
+.follow-button {
+  min-width: 96px;
+  min-height: 36px;
+}
+
+.follow-button.following {
+  min-width: 104px;
+}
+
+.profile-tab-content .post-wrapper:last-child {
+  border-bottom: none;
+}
+
+/* Posts in a profile tab run edge to edge. The old negative margin assumed
+   15px of padding, but phones use 12px, which pushed the page 3px wide.
+   Instead, the posts keep their own width and the padding is removed from
+   the tab content's parent edges. */
+.profile-tab-content .post {
+  margin: 0;
+}
+
+.profile-tab-content {
+  margin-right: calc(-1 * var(--profile-pad, 15px));
+  margin-left: calc(-1 * var(--profile-pad, 15px));
+  width: auto;
+}
+
+.profile-info {
+  --profile-pad: 15px;
+}
+
+.profile-tab-content .repost-banner {
+  padding-left: calc(58px - 0px);
+}
+
+/* ---------------------------------------------------------
+   MODALS
+   Close with Escape; the dialogs fade and rise in.
+   --------------------------------------------------------- */
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.edit-modal,
+.delete-confirm-modal,
+.logout-confirm-modal,
+.sidebar-composer-modal,
+.more-info-modal {
+  animation: modal-in 160ms ease-out;
+}
+
+.edit-modal .error-message {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+
+  border-radius: var(--x-radius-sm);
+  background: #fff0f1;
+}
+
+/* ---------------------------------------------------------
+   AUTH
+   --------------------------------------------------------- */
+
+.auth-container .error-message {
+  margin: 0;
+  padding: 10px 13px;
+
+  border: 1px solid #ffd1d5;
+  border-radius: var(--x-radius-sm);
+  background: #fff0f1;
+
+  font-weight: 600;
+  text-align: left;
+}
+
+.onboarding-container .error-message {
+  padding: 10px 13px;
+
+  border: 1px solid #ffd1d5;
+  border-radius: var(--x-radius-sm);
+  background: #fff0f1;
+}
+
+/* ---------------------------------------------------------
+   SMALL SCREENS
+   --------------------------------------------------------- */
+
+@media (max-width: 650px) {
+  /* Phones use 12px of padding around the profile, see App.css. */
+  .profile-info {
+    --profile-pad: 12px;
+  }
+
+  .post-actions .action-btn {
+    min-width: 36px;
+    padding: 6px 5px;
+  }
+
+  .post-actions .bookmark-btn,
+  .post-actions .share-btn {
+    min-width: 32px;
+  }
+
+  .post-actions .btn-label {
+    display: none;
+  }
+
+  .post-actions .edit-action-btn {
+    min-width: 32px;
+    margin-left: 0;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .post-actions .delete-action-btn {
+    min-width: 32px;
+  }
+
+  .post-actions .post-view-count {
+    font-size: 12px;
+  }
+
+  .detail-main-post .post-text > p {
+    font-size: 17px;
+  }
+
+  .edit-box {
+    padding: 10px 12px;
+  }
+
+  .repost-banner {
+    padding-left: 54px;
+  }
+}

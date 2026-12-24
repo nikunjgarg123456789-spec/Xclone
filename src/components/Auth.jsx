@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Orbit } from "lucide-react";
-
 import { apiRequest } from "../utils/posts";
 
 function Auth() {

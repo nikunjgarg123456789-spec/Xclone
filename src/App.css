@@ -1,12 +1,4 @@
-
-/* =========================================================
-   XCLONE — COMPLETE LIGHT THEME
-   Inspired by X's clean white interface
-   ========================================================= */
-
-/* ---------------------------------------------------------
-   1. DESIGN SYSTEM
-   --------------------------------------------------------- */
+/* DESIGN SYSTEM */
 
 :root {
   --x-background: #FFFFFF;
@@ -46,9 +38,7 @@
   --x-transition: 180ms ease;
 }
 
-/* ---------------------------------------------------------
-   2. GLOBAL RESET AND TYPOGRAPHY
-   --------------------------------------------------------- */
+/* GLOBAL RESET AND TYPOGRAPHY- */
 
 * {
   margin: 0;
@@ -129,9 +119,7 @@ img {
   background: transparent;
 }
 
-/* ---------------------------------------------------------
-   3. MAIN THREE-COLUMN APPLICATION LAYOUT
-   --------------------------------------------------------- */
+/* MAIN THREE-COLUMN APPLICATION LAYOUT*/
 
 .app {
   display: grid;
@@ -148,9 +136,7 @@ img {
   background: var(--x-background);
 }
 
-/* ---------------------------------------------------------
-   4. LEFT SIDEBAR
-   --------------------------------------------------------- */
+/* LEFT SIDEBAR*/
 
 .sidebar {
   position: sticky;
@@ -370,9 +356,7 @@ img {
   background: var(--x-hover);
 }
 
-/* ---------------------------------------------------------
-   5. AVATARS
-   --------------------------------------------------------- */
+/*AVATARS */
 
 .avatar {
   display: flex;
@@ -402,9 +386,7 @@ img {
   height: 42px;
 }
 
-/* ---------------------------------------------------------
-   6. CENTER FEED
-   --------------------------------------------------------- */
+/*CENTER FEED*/
 
 .feed {
   min-width: 0;
@@ -472,9 +454,7 @@ img {
   transform: translateX(-50%);
 }
 
-/* ---------------------------------------------------------
-   7. POST COMPOSER
-   --------------------------------------------------------- */
+/* POST COMPOSER*/
 
 .composer {
   display: flex;
@@ -536,9 +516,7 @@ img {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------------------------------------------------------
-   8. POSTS
-   --------------------------------------------------------- */
+/* POSTS */
 
 .posts {
   width: 100%;
@@ -636,9 +614,7 @@ img {
   font-weight: 650;
 }
 
-/* ---------------------------------------------------------
-   9. POST ACTIONS
-   --------------------------------------------------------- */
+/*  POST ACTIONS */
 
 .post-actions {
   display: flex;
@@ -747,9 +723,7 @@ img {
   background: var(--x-accent-hover);
 }
 
-/* ---------------------------------------------------------
-   10. RIGHT SIDEBAR
-   --------------------------------------------------------- */
+/*RIGHT SIDEBAR*/
 
 .right-sidebar {
   min-width: 0;
@@ -936,9 +910,7 @@ img {
   line-height: 1.4;
 }
 
-/* ---------------------------------------------------------
-   11. PROFILE PAGE
-   --------------------------------------------------------- */
+/*  PROFILE PAGE*/
 
 .profile-cover {
   height: 180px;
@@ -1257,9 +1229,7 @@ img {
   color: var(--x-red);
 }
 
-/* ---------------------------------------------------------
-   12. EXPLORE PAGE
-   --------------------------------------------------------- */
+/*EXPLORE PAGE*/
 
 .explore-page {
   min-width: 0;
@@ -1494,9 +1464,7 @@ img {
   overflow-wrap: anywhere;
 }
 
-/* ---------------------------------------------------------
-   13. NOTIFICATIONS
-   --------------------------------------------------------- */
+/* NOTIFICATIONS */
 
 .notifications-page {
   min-width: 0;
@@ -1634,9 +1602,7 @@ img {
   font-size: 14px;
 }
 
-/* ---------------------------------------------------------
-   14. BOOKMARKS
-   --------------------------------------------------------- */
+/* BOOKMARKS */
 
 .bookmarks-page {
   min-width: 0;
@@ -1685,9 +1651,7 @@ img {
   line-height: 1.6;
 }
 
-/* ---------------------------------------------------------
-   15. AUTHENTICATION
-   --------------------------------------------------------- */
+/*AUTHENTICATION */
 
 .auth-page {
   display: flex;
@@ -1800,9 +1764,7 @@ img {
   text-decoration: underline;
 }
 
-/* ---------------------------------------------------------
-   16. ONBOARDING
-   --------------------------------------------------------- */
+/* ONBOARDING */
 
 .onboarding-page {
   display: flex;
@@ -1968,9 +1930,7 @@ img {
   background: var(--x-accent-hover);
 }
 
-/* ---------------------------------------------------------
-   17. POST DETAIL AND REPLIES
-   --------------------------------------------------------- */
+/* POST DETAIL AND REPLIES*/
 
 .post-detail {
   min-width: 0;
@@ -2154,9 +2114,7 @@ img {
   text-align: center;
 }
 
-/* ---------------------------------------------------------
-   18. GROK / AI CHAT
-   --------------------------------------------------------- */
+/* GROK / AI CHAT */
 
 .grok-page {
   display: flex;
@@ -2384,9 +2342,7 @@ img {
   color: var(--x-red);
 }
 
-/* ---------------------------------------------------------
-   19. AI REPLY METADATA
-   --------------------------------------------------------- */
+/* AI REPLY METADATA */
 
 .ai-reply-label {
   display: flex;
@@ -2425,9 +2381,7 @@ img {
   padding-left: 11px;
 }
 
-/* ---------------------------------------------------------
-   20. MOBILE BOTTOM NAVIGATION
-   --------------------------------------------------------- */
+/* MOBILE BOTTOM NAVIGATION */
 
 .mobile-bottom-nav {
   display: none;
@@ -2454,9 +2408,7 @@ img {
   color: var(--x-accent);
 }
 
-/* ---------------------------------------------------------
-   21. TABLET RESPONSIVENESS
-   --------------------------------------------------------- */
+/* TABLET RESPONSIVENESS*/
 
 @media (max-width: 1100px) {
   .app {
@@ -2485,9 +2437,7 @@ img {
   }
 }
 
-/* ---------------------------------------------------------
-   22. MOBILE RESPONSIVENESS
-   --------------------------------------------------------- */
+/*MOBILE RESPONSIVENESS */
 
 @media (max-width: 650px) {
   .app {
@@ -2641,9 +2591,7 @@ img {
   }
 }
 
-/* ---------------------------------------------------------
-   23. SMALL MOBILE SCREENS
-   --------------------------------------------------------- */
+/* SMALL MOBILE SCREENS */
 
 @media (max-width: 380px) {
   body {
@@ -2685,9 +2633,7 @@ img {
   }
 }
 
-/* ---------------------------------------------------------
-   24. ACCESSIBILITY AND REDUCED MOTION
-   --------------------------------------------------------- */
+/* ACCESSIBILITY AND REDUCED MOTION*/
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -2700,10 +2646,7 @@ img {
   }
 }
 
-
-/* =========================================
-   UPDATED XCLONE SIDEBAR
-   ========================================= */
+/*UPDATED XCLONE SIDEBAR*/
 
 .sidebar {
   padding: 10px 12px;
@@ -2936,9 +2879,7 @@ img {
 }
 
 
-/* ===================================
-   MORE MENU ENHANCEMENTS
-   =================================== */
+/* MORE MENU ENHANCEMENTS */
 
 .more-dropdown {
   width: 245px;
@@ -3078,10 +3019,7 @@ img {
   }
 }
 
-
-/* ==========================================
-   EXPLORE PAGE — FUNCTIONAL CATEGORY DESIGN
-   ========================================== */
+/* EXPLORE PAGE — FUNCTIONAL CATEGORY DESIGN */
 
 .explore-page {
   background: var(--x-background);
@@ -3422,10 +3360,7 @@ img {
   }
 }
 
-
-/* =========================================
-   MOBILE LOGIN / LOGOUT
-   ========================================= */
+/* MOBILE LOGIN / LOGOUT */
 
 .mobile-bottom-nav {
   display: none;
@@ -3613,7 +3548,7 @@ img {
 }
 
 
-/* Dynamic right sidebar */
+/*Dynamic right sidebar */
 
 .sidebar-card > h2 {
   display: flex;
@@ -3674,9 +3609,7 @@ img {
 }
 
 
-/* =================================
-   SIDEBAR POST BUTTON
-================================= */
+/* SIDEBAR POST BUTTON */
 
 .sidebar-post-button {
   width: 90%;
@@ -3705,9 +3638,7 @@ img {
   cursor: not-allowed;
 }
 
-/* =================================
-   COMPOSER MODAL
-================================= */
+/*COMPOSER MODAL*/
 
 .composer-overlay {
   z-index: 1200;
@@ -3837,9 +3768,7 @@ img {
   cursor: not-allowed;
 }
 
-/* =================================
-   LOGOUT CONFIRMATION
-================================= */
+/* LOGOUT CONFIRMATION*/
 
 .logout-overlay {
   z-index: 1300;
@@ -3927,7 +3856,7 @@ img {
 }
 
 
-/* Feed header and refresh */
+/* Feed header and refresh*/
 
 .feed-header {
   display: flex;
@@ -4070,7 +3999,7 @@ img {
   }
 }
 
-/* Empty feed */
+/*Empty feed */
 
 .feed-empty-state {
   padding: 65px 25px;
@@ -4206,9 +4135,7 @@ img {
   font-size: 13px;
 }
 
-/* =====================================
-   PROFILE AVATAR AND VERIFIED BADGE
-===================================== */
+/* PROFILE AVATAR AND VERIFIED BADGE */
 
 .profile-avatar-initials {
   width: 112px;
@@ -4256,9 +4183,7 @@ img {
   color: #1d9bf0;
 }
 
-/* =====================================
-   PROFILE TAB CONTENT
-===================================== */
+/* PROFILE TAB CONTENT */
 
 .profile-tab-content {
   min-height: 180px;

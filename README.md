@@ -97,8 +97,8 @@ Typical variables include:
 
 - `MONGO_URI`
 - `GROQ_API_KEY`
-- `GEMINI_API_KEY` (if used)
-- `OPENROUTER_API_KEY` (if used)
+- `GEMINI_API_KEY`
+- `OPENROUTER_API_KEY`
 - `FRONTEND_URL`
 - `PORT`
 
